@@ -26,6 +26,7 @@ Autor: Maciej Szulia, maciej.szulia@gmail.com
 | [lean/Figure.lean](lean/Figure.lean) | Program w języku Lean 4, który liczy punkty krzywej i rysuje 1 rysunek SVG. |
 | [matlab](matlab) | 3 symulacje w języku MATLAB i skrypt `run_all.m`. Program GNU Octave 11.3.0 uruchamia każdy plik. |
 | [figures](figures) | 20 rysunków PNG, 3 animacje GIF i 1 rysunek SVG. |
+| [notes/navier-stokes](notes/navier-stokes) | Notatka o zastosowaniach równań Naviera–Stokesa: tekst LaTeX i PDF, stan informacji z 2026-10-01. |
 | [LICENSE](LICENSE) | Licencja MIT. |
 
 ## 3 modele i 1 algorytm

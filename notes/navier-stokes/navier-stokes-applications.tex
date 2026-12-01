@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\usepackage[polish]{babel}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{1E2933}
+\definecolor{accent}{HTML}{18666B}
+\definecolor{secondary}{HTML}{53616A}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=accent,
+  pdftitle={Co daje potencjalne rozwiązanie problemu Naviera-Stokesa?},
+  pdfsubject={Znaczenie matematyczne i możliwe zastosowania},
+  pdfauthor={},
+  pdfkeywords={Navier-Stokes, osobliwość, zastosowania, mechanika płynów},
+  pdfborder={0 0 0}
+}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.12}
+\setlist[itemize]{leftmargin=15pt,itemsep=5pt,topsep=3pt,parsep=0pt}
+\emergencystretch=2em
+\begin{document}
+\color{ink}
+{\sffamily\fontsize{21}{25}\selectfont\bfseries
+Co daje potencjalne rozwiązanie\\
+problemu Naviera--Stokesa?\par}
+\vspace{2pt}
+{\sffamily\small\color{secondary}Stan informacji: 1 października 2026\par}
+\vspace{5pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{9pt}
+
+Jeśli ogłoszony dowód zostanie potwierdzony, będzie to ogromny przełom
+matematyczny: pokaże, że przy specjalnie dobranej, gładkiej sile zewnętrznej
+ruch płynu może rozwinąć \textbf{osobliwość} -- prędkość w modelu rośnie
+bez ograniczenia przy zbliżaniu się do pewnej skończonej chwili.
+
+To nie oznacza, że prawdziwa woda osiąga nieskończoną prędkość. Pokazuje
+granicę gładkiego opisu matematycznego w skonstruowanym przypadku.
+
+\vspace{3pt}
+{\sffamily\bfseries Jakie mogą być zastosowania?\par}
+\begin{itemize}
+  \item \textbf{Testowanie symulatorów:} sprawdzanie, czy program poprawnie
+  odtwarza narastające, coraz mniejsze wiry, czy gubi je przez zbyt małą dokładność.
+  \item \textbf{Lepsze rozumienie przepływów:} badanie, jak ogromne prędkości
+  mogą skupiać się w maleńkim obszarze.
+  \item \textbf{Nowe narzędzia matematyczne:} metody z dowodu mogą pomóc
+  rozwiązywać kolejne problemy.
+\end{itemize}
+
+To na razie możliwe kierunki badań, a nie gotowe osiągnięcia inżynierskie.
+
+Z samych równań korzystamy już od dawna, np. przy projektowaniu samolotów.
+Komputery obliczają przybliżone rozwiązania, a inżynierowie porównują je
+z pomiarami. Nowy dowód nie daje automatycznie szybszych obliczeń, dokładnej
+pogody na miesiąc ani pełnego wyjaśnienia turbulencji.
+
+\textbf{Najbliższa korzyść to lepsze poznanie granic modelu.} Konkretne
+technologie mogą pojawić się później, dzięki dalszym badaniom.
+
+Instytut Clay odnotował ogłoszony wynik i zaznaczył, że trwa jego ocena.
+
+\vfill
+{\color{secondary}\hrule height 0.3pt}
+\vspace{6pt}
+{\sffamily\footnotesize
+\textbf{Źródło:} Clay Mathematics Institute, \emph{Navier-Stokes Announcement},
+11 września 2026.\\[2pt]
+\url{https://www.claymath.org/news/navier-stokes-announcement/}\par}
+\end{document}
