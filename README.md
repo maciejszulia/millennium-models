@@ -167,4 +167,4 @@ Czasy pracy 4 skryptów: `models_check.py` 26 s i `figures.py` 46 s (pomiar: 1 p
 
 ## Documentation
 
-- [Dokumentacja architektury (arc42, diagramy Mermaid, ADR)](docs/architecture/README.md)
+- [Dokumentacja architektury (arc42, diagramy D2, ADR)](docs/architecture/README.md)

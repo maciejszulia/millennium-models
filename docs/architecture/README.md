@@ -28,18 +28,9 @@ Stakeholders: the author and readers who want to rerun the checks.
 
 ## 3 Context and scope
 
-```mermaid
-%%{init: {"flowchart": {"curve": "stepAfter"}, "themeVariables": {"fontFamily": "Helvetica, Arial, sans-serif"}}}%%
-flowchart LR
-    AU["Author or reader"] -->|"runs scripts"| REPO["millennium-models scripts"]
-    REPO -->|"pip install -r requirements.txt"| PYPI["Python packages"]
-    REPO -->|"lake exe cache get, lake build"| ML["Lean 4 and Mathlib"]
-    REPO -->|"octave-cli matlab/run_all.m"| OCT["GNU Octave container"]
-    CI["GitHub Actions and GitLab CI"] -->|"run checks"| REPO
-    REPO -->|"docs/index.html"| GP["GitHub Pages"]
-    RD["Web reader"] -->|"opens page"| GP
-    RD -->|"loads plotly.js, MathJax"| CDN["cdn.plot.ly, jsDelivr"]
-```
+<img src="../diagrams/context.svg" width="900" alt="System context. Author or reader to millennium-models scripts: runs scripts; millennium-models scripts to Python packages: pip install -r requirements.txt; millennium-models scripts to Lean 4 and Mathlib: lake exe cache get, lake build; millennium-models scripts to GNU Octave container: octave-cli matlab/run_all.m; GitHub Actions and GitLab CI to millennium-models scripts: run checks; millennium-models scripts to GitHub Pages: docs/index.html; Web reader to GitHub Pages: opens page; Web reader to cdn.plot.ly, jsDelivr: loads plotly.js, MathJax.">
+
+Diagram source: [context.d2](../diagrams/context.d2).
 
 | Neighbour | Interface |
 |---|---|
@@ -58,26 +49,9 @@ flowchart LR
 
 ## 5 Building block view
 
-```mermaid
-%%{init: {"flowchart": {"curve": "stepAfter"}, "themeVariables": {"fontFamily": "Helvetica, Arial, sans-serif"}}}%%
-flowchart TB
-    MC["models_check.py (16 checks)"] -->|"check_simulations()"| SIM["simulations.py (4 simulations)"]
-    MC -->|"asserts quoted numbers"| REP["REPORT.md"]
-    FIG["figures.py"] -->|"imports"| MC
-    FIG -->|"imports"| SIM
-    ANI["animations.py"] -->|"imports"| FIG
-    ANI -->|"imports"| SIM
-    INT["interactive.py"] -->|"imports"| MC
-    INT -->|"imports"| SIM
-    INT -->|"writes"| HTML["docs/index.html"]
-    FIG -->|"writes PNG"| FD["figures/"]
-    ANI -->|"writes GIF, PNG"| FD
-    SIM -->|"field stored in"| CSV["matlab/vorticity_initial.csv"]
-    OCT["matlab/run_all.m"] -->|"reads"| CSV
-    OCT -->|"writes PNG"| FD
-    LP["lean/MillenniumModels/Proofs.lean"] -->|"theorems cited in"| REP
-    LF["lean/Figure.lean"] -->|"writes SVG"| FD
-```
+<img src="../diagrams/building-blocks.svg" width="900" alt="Building blocks. models_check.py (16 checks) to simulations.py (4 simulations): check_simulations(); models_check.py (16 checks) to REPORT.md: asserts quoted numbers; figures.py to models_check.py (16 checks): imports; figures.py to simulations.py (4 simulations): imports; animations.py to figures.py: imports; animations.py to simulations.py (4 simulations): imports; interactive.py to models_check.py (16 checks): imports; interactive.py to simulations.py (4 simulations): imports; interactive.py to docs/index.html: writes; figures.py to figures/: writes PNG; animations.py to figures/: writes GIF, PNG; simulations.py (4 simulations) to matlab/vorticity_initial.csv: field stored in; matlab/run_all.m to matlab/vorticity_initial.csv: reads; matlab/run_all.m to figures/: writes PNG; lean/MillenniumModels/Proofs.lean to REPORT.md: theorems cited in; lean/Figure.lean to figures/: writes SVG.">
+
+Diagram source: [building-blocks.d2](../diagrams/building-blocks.d2).
 
 | Block | Responsibility |
 |---|---|
@@ -95,31 +69,9 @@ flowchart TB
 
 Main scenario: a reader reproduces the computations (README, "Jak powtórzyć obliczenia").
 
-```mermaid
-%%{init: {"sequence": {"rightAngles": true}, "themeVariables": {"fontFamily": "Helvetica, Arial, sans-serif"}}}%%
-sequenceDiagram
-    actor Reader
-    participant Check as models_check.py
-    participant Sim as simulations.py
-    participant Report as REPORT.md
-    participant Figs as figures.py, animations.py, interactive.py
-    participant Lean as lake build
-    participant Octave as octave-cli run_all.m
-    Reader->>Check: python models_check.py
-    Check->>Check: checks 1 to 8, 13 to 16
-    Check->>Sim: check_simulations() for checks 9 to 12
-    Sim-->>Check: simulation results
-    Check->>Report: read text, search each computed number
-    Report-->>Check: all numbers quoted
-    Check-->>Reader: all checks passed
-    Reader->>Figs: python figures.py, animations.py, interactive.py
-    Figs->>Sim: run simulations
-    Figs-->>Reader: figures/*.png, *.gif, docs/index.html
-    Reader->>Lean: lake exe cache get, lake build
-    Lean-->>Reader: Build completed successfully
-    Reader->>Octave: octave-cli matlab/run_all.m
-    Octave-->>Reader: all octave checks passed
-```
+<img src="../diagrams/runtime.svg" width="900" alt="Main scenario. Reader to models_check.py: python models_check.py; models_check.py: checks 1 to 8, 13 to 16; models_check.py to simulations.py: check_simulations() for checks 9 to 12; simulations.py to models_check.py: simulation results; models_check.py to REPORT.md: read text, search each computed number; REPORT.md to models_check.py: all numbers quoted; models_check.py to Reader: all checks passed; Reader to figures.py, animations.py, interactive.py: python figures.py, animations.py, interactive.py; figures.py, animations.py, interactive.py to simulations.py: run simulations; figures.py, animations.py, interactive.py to Reader: figures/*.png, *.gif, docs/index.html; Reader to lake build: lake exe cache get, lake build; lake build to Reader: Build completed successfully; Reader to octave-cli run_all.m: octave-cli matlab/run_all.m; octave-cli run_all.m to Reader: all octave checks passed.">
+
+Diagram source: [runtime.d2](../diagrams/runtime.d2).
 
 ## 7 Deployment view
 

@@ -1,0 +1,31 @@
+# Main scenario
+# Render: d2 --layout elk --pad 20 runtime.d2 runtime.svg
+shape: sequence_diagram
+classes: {
+  actor: { style: { fill: "#ffffff"; stroke: "#14284b"; stroke-width: 2; font-color: "#14284b"; border-radius: 0; font-size: 30; bold: true } }
+  msg: { style: { stroke: "#14284b"; font-color: "#14284b"; font-size: 28 } }
+  reply: { style: { stroke: "#14284b"; stroke-dash: 5; font-color: "#14284b"; font-size: 28 } }
+  frame: { style: { fill: "#f4f6fa"; stroke: "#14284b"; font-color: "#14284b"; font-size: 28; border-radius: 0; bold: true; stroke-width: 1 } }
+}
+
+reader: "Reader" { class: actor }
+check: "models_check.py" { class: actor }
+sim: "simulations.py" { class: actor }
+report: "REPORT.md" { class: actor }
+figs: "figures.py,\nanimations.py,\ninteractive.py" { class: actor }
+lean: "lake build" { class: actor }
+octave: "octave-cli\nrun_all.m" { class: actor }
+reader -> check: "python\nmodels_check.py" { class: msg }
+check -> check: "checks 1 to 8, 13\nto 16" { class: msg }
+check -> sim: "check_simulations()\nfor checks 9 to 12" { class: msg }
+sim -> check: "simulation results" { class: reply }
+check -> report: "read text, search\neach computed\nnumber" { class: msg }
+report -> check: "all numbers quoted" { class: reply }
+check -> reader: "all checks passed" { class: reply }
+reader -> figs: "python figures.py,\nanimations.py,\ninteractive.py" { class: msg }
+figs -> sim: "run simulations" { class: msg }
+figs -> reader: "figures/*.png,\n*.gif,\ndocs/index.html" { class: reply }
+reader -> lean: "lake exe cache\nget, lake build" { class: msg }
+lean -> reader: "Build completed\nsuccessfully" { class: reply }
+reader -> octave: "octave-cli\nmatlab/run_all.m" { class: msg }
+octave -> reader: "all octave checks\npassed" { class: reply }
